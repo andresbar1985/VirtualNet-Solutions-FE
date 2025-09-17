@@ -13,3 +13,20 @@ git push origin main
 
 git pull origin main
 # Descarga y fusiona en tu repositorio local los cambios que otros compañeros hayan subido a GitHub.
+
+git remote -v                # Muestra las URL de los repos remotos (ej: GitHub)
+git remote add origin <url>  # Conecta un repo local con uno remoto
+git clone <url>              # Clona un repo remoto a tu PC
+
+git branch                # Lista todas las ramas locales
+git branch <nombre>       # Crea una nueva rama
+git checkout <nombre>     # Cambia a una rama existente
+git checkout -b <nombre>  # Crea y cambia a una rama al mismo tiempo
+git merge <rama>          # Fusiona una rama con la actual
+git branch -d <rama>      # Elimina una rama local (solo si ya fue fusionada)
+
+git log          # Muestra el historial de commits con ID, autor, fecha y mensaje
+git log --oneline   # Historial en una sola línea por commit (más compacto)
+git show <id_commit>  # Muestra detalles de un commit específico
+git diff         # Ver diferencias en los archivos modificados (antes del commit)
+git diff --staged  # Diferencias de los archivos que ya agregaste con git add
