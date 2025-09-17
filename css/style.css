@@ -1,0 +1,183 @@
+/* General */
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  display: flex;
+  flex-direction: column;
+  background: url("../img/imgfondo.png") no-repeat center center fixed;
+  background-size: cover;
+  position: relative;
+}
+/* Capa con opacidad encima del fondo */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(26, 35, 126, 0.1); /* azul con 40% de opacidad */
+  z-index: -1; /* se mantiene detrás del contenido */
+}
+.nosotros {
+  height: 105%;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  display: flex;
+  flex-direction: column;
+  background: url("../img/imgnosotros.png") no-repeat center center fixed;
+  background-size: cover;    
+  position: relative; /* importante para que el ::before se posicione bien */
+  z-index: 0 /* asegura que el overlay pueda estar debajo del contenido */
+}
+.nosotros::before {
+  content: "";
+  position: absolute; /* mejor que fixed aquí */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.7); /* negro con 70% de opacidad */
+  z-index: -1; /* queda entre el fondo y el contenido */
+}
+
+.servicios {
+  height: 200%;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  display: flex;
+  flex-direction: column;
+  background: url("../img/imgservicios.png") no-repeat center center fixed;
+  background-size: cover;    
+  position: relative; /* importante para que el ::before se posicione bien */
+  z-index: 0 /* asegura que el overlay pueda estar debajo del contenido */
+}
+.servicios:before {
+  content: "";
+  position: absolute; /* mejor que fixed aquí */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.7); /* negro con 70% de opacidad */
+  z-index: -1; /* queda entre el fondo y el contenido */
+}
+
+main {
+  flex: 1;
+}
+
+/* Header principal */
+.main-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 32px;
+  background-color: #1a237e;
+}
+
+/* Logo */
+.main-header .logo {
+  height: 100px;
+}
+
+/* Nombre del negocio centrado */
+.main-header .business-name {
+  color: #fff;
+  text-align: center;
+  flex-grow: 1;
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: bold;
+}
+
+/* Espaciador para equilibrar con el logo */
+.main-header .header-spacer {
+  width: 60px;
+}
+
+/* Carrusel con tamaño fijo */
+.carousel-medium {
+  width: 100%;
+  max-width: 900px; /* ancho máximo del carrusel */
+  height: 600px; /* alto fijo */
+  margin: 0 auto; /* centrar carrusel */
+  overflow: hidden; /* evitar que sobresalga */
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Imágenes adaptadas al carrusel */
+.carousel-medium img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* recorta y ajusta sin deformar */
+}
+
+/* Footer fijo al final */
+footer {
+  background-color: #3949ab;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  margin-top: auto; /* Empuja el footer hacia abajo */
+}
+
+footer p {
+  margin: 0;
+}
+/* Contenedor principal */
+.contenido {
+  display: flex;
+  justify-content: left;
+  align-items: left;
+  padding: 40px 20px;
+  min-height: calc(100vh - 160px); /* Altura descontando header+footer */
+}
+
+/* Card */
+.card {
+  max-width: 600px;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 50px;
+  border-radius: 50px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  line-height: 1.6;
+  text-align: justify;
+  background-color: transparent;
+}
+
+.card h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #1a237e;
+}
+/* Cards específicas para servicios */
+.card-servicio {
+  transition: transform 0.3s, box-shadow 0.3s;
+  cursor: pointer;
+  border: none; /* opcional: limpia bordes */
+  border-radius: 10px; /* opcional: esquinas redondeadas */
+  overflow: hidden;
+}
+
+.card-servicio:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+.card-servicio img {
+  height: 180px;        /* ajusta el tamaño de las imágenes */
+  object-fit: contain;    /* recorta para que no se deformen */
+  background-color: #f8f9fa; /* fondo gris claro para rellenar si sobra espacio */
+  padding: 10px;           /* margen interno para que no queden pegadas */
+}
+
+.card-servicio .card-body {
+  text-align: center;
+}
