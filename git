@@ -1,0 +1,15 @@
+git status
+# Muestra el estado del repositorio: qué archivos fueron modificados, cuáles están listos para commit, etc.
+
+git add .
+# Agrega TODOS los archivos modificados o nuevos al "staging area" (los prepara para el commit).
+# Si quieres solo un archivo específico, usa: git add nombre_archivo
+
+git commit -m "Actualizo estilos de Nosotros y mejoro footer"
+# Crea un punto de guardado (commit) con un mensaje que describe tus cambios.
+
+git push origin main
+# Sube tus commits locales al repositorio remoto (GitHub) en la rama main.
+
+git pull origin main
+# Descarga y fusiona en tu repositorio local los cambios que otros compañeros hayan subido a GitHub.
